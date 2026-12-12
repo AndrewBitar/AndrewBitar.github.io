@@ -1,0 +1,20 @@
+{%- comment -%}
+  YouTube embed. Use either the video ID or the full link:
+    {% include youtube.html id="dQw4w9WgXcQ" %}
+    {% include youtube.html url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" caption="Optional caption" %}
+  Optional: start=30 (seconds), title="Description for screen readers"
+{%- endcomment -%}
+{%- assign yt = include.id | default: include.url | strip -%}
+{%- if yt contains "youtu.be/" -%}{%- assign yt = yt | split: "youtu.be/" | last -%}
+{%- elsif yt contains "/shorts/" -%}{%- assign yt = yt | split: "/shorts/" | last -%}
+{%- elsif yt contains "/embed/" -%}{%- assign yt = yt | split: "/embed/" | last -%}
+{%- elsif yt contains "/live/" -%}{%- assign yt = yt | split: "/live/" | last -%}
+{%- elsif yt contains "v=" -%}{%- assign yt = yt | split: "v=" | last -%}
+{%- endif -%}
+{%- assign yt = yt | split: "&" | first | split: "?" | first -%}
+<figure class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}{% if include.start %}?start={{ include.start }}{% endif %}" title="{{ include.title | default: 'YouTube video' | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+{%- if include.caption %}
+<figcaption>{{ include.caption }}</figcaption>
+{%- endif %}
+</figure>

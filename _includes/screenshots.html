@@ -1,0 +1,12 @@
+{%- comment -%}
+  Screenshot grid. Click a shot to see it full size.
+  {% include screenshots.html shots=page.screenshots alt=page.title limit=8 %}
+  Steam screenshot links get a smaller thumbnail automatically.
+{%- endcomment -%}
+{%- assign max = include.limit | default: 99 -%}
+<div class="shots">
+{%- for s in include.shots limit: max %}
+{%- assign thumb = s | replace: ".1920x1080.jpg", ".600x338.jpg" %}
+<a class="shot" href="{{ s | relative_url }}" data-lightbox><img src="{{ thumb | relative_url }}" alt="{{ include.alt }} screenshot {{ forloop.index }}" loading="lazy" width="600" height="338"></a>
+{%- endfor %}
+</div>

@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- assign g = page -%}
+<section class="game-hero" style="--hero: url('{{ g.hero_image }}'); --accent: {{ g.accent | default: '#F2715F' }};">
+  <div class="wrap game-hero-inner">
+    <div class="game-hero-copy">
+      <p class="eyebrow">{{ g.status }}</p>
+      <h1>{{ g.title }}</h1>
+      <p class="lede">{{ g.tagline }}</p>
+      {% include store-buttons.html game=g %}
+      <ul class="chips" aria-label="Platforms and genres">
+        {% for p in g.platforms %}<li>{{ p }}</li>{% endfor %}
+        {% for t in g.genres %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="game-hero-media">
+      {% if g.trailer_youtube and g.trailer_youtube != "" %}
+        {% include youtube.html url=g.trailer_youtube title=g.title %}
+      {% else %}
+        <a class="capsule-link" href="{{ g.steam_url }}" target="_blank" rel="noopener">
+          <img src="{{ g.header_image }}" alt="{{ g.title }} key art" width="920" height="430">
+          <span class="capsule-badge">Watch the trailer on Steam</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark">
+  <div class="wrap game-about">
+    <div class="prose prose-dark">
+{{ content }}
+    </div>
+    {% if g.features %}
+    <aside class="feature-list">
+      <h2>Features</h2>
+      <ul>{% for f in g.features %}<li>{{ f }}</li>{% endfor %}</ul>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+
+{% if g.screenshots %}
+<section class="band band-dark band-tight">
+  <div class="wrap">
+    <h2 class="section-title">Screenshots</h2>
+    {% include screenshots.html shots=g.screenshots alt=g.title %}
+  </div>
+</section>
+{% endif %}
+
+{%- assign related = site.posts | where: "game", g.game_id -%}
+{% if related.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Devlog</h2><a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></div>
+    <div class="card-grid">
+      {% for post in related limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-alt" id="factsheet">
+  <div class="wrap factsheet">
+    <div>
+      <h2 class="section-title">Fact sheet</h2>
+      <dl>
+        <dt>Developer</dt><dd>{{ g.developer | default: site.title }}</dd>
+        <dt>Publisher</dt><dd>{{ g.publisher | default: site.title }}</dd>
+        <dt>Release</dt><dd>{{ g.release | default: "TBA" }}</dd>
+        <dt>Platforms</dt><dd>{{ g.platforms | join: ", " }}</dd>
+        {% if g.languages %}<dt>Languages</dt><dd>{{ g.languages }}</dd>{% endif %}
+        <dt>Store</dt><dd><a href="{{ g.steam_url }}" target="_blank" rel="noopener">Steam</a></dd>
+      </dl>
+      <p><a href="{{ '/press/' | relative_url }}">Press kit &amp; assets &rarr;</a></p>
+    </div>
+    {% if g.steam_appid %}
+    <div class="steam-widget">
+      <iframe src="https://store.steampowered.com/widget/{{ g.steam_appid }}/" title="{{ g.title }} on Steam" width="646" height="190" loading="lazy"></iframe>
+    </div>
+    {% endif %}
+  </div>
+</section>

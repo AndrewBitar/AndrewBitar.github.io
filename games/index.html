@@ -1,0 +1,19 @@
+---
+layout: default
+title: Games
+description: "Games by Bitar Production."
+---
+<header class="page-header">
+  <div class="wrap">
+    <h1>Games</h1>
+    <p class="lede">Everything we've made and everything we're making.</p>
+  </div>
+</header>
+<section class="section section-top-0">
+  <div class="wrap">
+    <div class="card-grid">
+      {%- assign all_games = site.games | sort: "order" -%}
+      {% for g in all_games %}{% include game-card.html game=g %}{% endfor %}
+    </div>
+  </div>
+</section>

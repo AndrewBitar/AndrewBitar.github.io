@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- assign post_game = site.games | where: "game_id", page.game | first -%}
+<article class="post">
+  <header class="page-header post-header">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">
+        <a href="{{ '/blog/' | relative_url }}">Devlog</a> ·
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {% if post_game %} · <a href="{{ post_game.url | relative_url }}">{{ post_game.title }}</a>{% endif %}
+      </p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% if page.image and page.image != "/assets/images/og-default.png" and page.show_cover != false %}
+  <div class="wrap wrap-narrow post-cover">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+  </div>
+  {% endif %}
+
+  <div class="wrap wrap-narrow">
+    <div class="prose">
+{{ content }}
+    </div>
+
+    {% if post_game %}
+    <aside class="post-cta">
+      <img src="{{ post_game.header_image }}" alt="" width="460" height="215" loading="lazy">
+      <div>
+        <h2>{{ post_game.title }}</h2>
+        <p>{{ post_game.tagline }}</p>
+        {% include store-buttons.html game=post_game %}
+      </div>
+    </aside>
+    {% endif %}
+
+    <nav class="post-nav" aria-label="More posts">
+      {% if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+      {% if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </div>
+</article>

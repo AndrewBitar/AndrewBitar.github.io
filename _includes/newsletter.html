@@ -1,0 +1,13 @@
+<section class="newsletter band-accent" aria-labelledby="newsletter-heading">
+  <div class="wrap newsletter-inner">
+    <div>
+      <h2 id="newsletter-heading">{{ site.newsletter.heading }}</h2>
+      <p>{{ site.newsletter.text }}</p>
+    </div>
+    <form class="newsletter-form" action="{{ site.newsletter.form_action }}" method="post" target="_blank">
+      <label class="visually-hidden" for="newsletter-email">Email address</label>
+      <input id="newsletter-email" type="email" name="{{ site.newsletter.email_field }}" placeholder="you@example.com" autocomplete="email" required>
+      <button class="btn btn-dark" type="submit">{{ site.newsletter.button }}</button>
+    </form>
+  </div>
+</section>

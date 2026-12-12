@@ -1,0 +1,9 @@
+{%- assign g = include.game -%}
+<article class="card game-card">
+  <a class="card-media" href="{{ g.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ g.header_image }}" alt="" loading="lazy" width="920" height="430"></a>
+  <div class="card-body">
+    <p class="eyebrow">{{ g.status }}</p>
+    <h3><a href="{{ g.url | relative_url }}">{{ g.title }}</a></h3>
+    <p>{{ g.tagline }}</p>
+  </div>
+</article>

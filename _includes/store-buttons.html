@@ -1,0 +1,9 @@
+{%- assign g = include.game -%}
+<div class="btn-row">
+{%- if g.steam_url %}
+<a class="btn btn-primary" href="{{ g.steam_url }}" target="_blank" rel="noopener">{{ g.wishlist_label | default: "Wishlist on Steam" }}</a>
+{%- endif %}
+{%- if g.demo_url %}
+<a class="btn btn-secondary" href="{{ g.demo_url }}" target="_blank" rel="noopener">{{ g.demo_label | default: "Play the free demo" }}</a>
+{%- endif %}
+</div>

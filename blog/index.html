@@ -1,0 +1,22 @@
+---
+layout: default
+title: Devlog
+description: "Development logs and news from Bitar Production."
+---
+<header class="page-header">
+  <div class="wrap">
+    <h1>Devlog</h1>
+    <p class="lede">Behind-the-scenes updates, patch notes and news from the studio. <a href="{{ '/blog/feed.xml' | relative_url }}">Subscribe via RSS</a>.</p>
+  </div>
+</header>
+<section class="section section-top-0">
+  <div class="wrap">
+    {% if site.posts.size > 0 %}
+    <div class="card-grid">
+      {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    {% else %}
+    <p>No posts yet — check back soon.</p>
+    {% endif %}
+  </div>
+</section>
