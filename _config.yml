@@ -1,0 +1,113 @@
+# =============================================================
+#  BITAR PRODUCTION — site settings
+#  Edit the values below, commit, and the site rebuilds itself.
+#  (Changes to this file can take 1–2 minutes to show up.)
+# =============================================================
+
+# ---- Studio identity ----------------------------------------
+title: Bitar Production
+tagline: "Independent game studio"
+description: "Bitar Production is an independent game studio. Home of Machine of the Damned, a retro horde FPS."
+home_intro: "We're an independent studio making the games we want to play — and writing about how they get made on our devlog."
+
+# The address of the live site. Leave baseurl empty.
+url: "https://bitarproduction.com"
+baseurl: ""
+lang: en_US
+
+# Optional: a logo image for the header (for example a wordmark
+# exported from Wheaton as a PNG or SVG). Leave empty to show text.
+header_logo: ""
+
+# Used by search engines and link previews
+logo: /assets/images/og-default.png
+social:
+  name: Bitar Production
+  links:
+    - https://www.youtube.com/@BitarProduction
+    - https://store.steampowered.com/app/3593850/Machine_Of_The_Damned/
+twitter:
+  card: summary_large_image
+
+# ---- Navigation (top menu) ----------------------------------
+nav:
+  - title: Games
+    url: /games/
+  - title: Devlog
+    url: /blog/
+  - title: About
+    url: /about/
+  - title: Press
+    url: /press/
+  - title: Contact
+    url: /contact/
+
+# ---- Footer links -------------------------------------------
+# Add Discord, Bluesky, X, etc. the same way when you have them.
+social_links:
+  - name: YouTube
+    url: https://www.youtube.com/@BitarProduction
+  - name: Steam
+    url: https://store.steampowered.com/app/3593850/Machine_Of_The_Damned/
+
+# ---- Contact form (Google Forms) ----------------------------
+# Use the form's PUBLIC link (Send → link icon), not the /edit link.
+contact_form: "https://docs.google.com/forms/d/18gZRDY4EQ731G9hUP3qODxVJZ6sNUUI5h_JYQcexMgc/viewform"
+
+# ---- Email signup (turn on later) ---------------------------
+# When you set up Buttondown / Mailchimp / Kit, paste the form's
+# "action" URL below and set enabled: true.
+newsletter:
+  enabled: false
+  heading: "Get devlogs in your inbox"
+  text: "Occasional updates on new games, demos and releases. No spam."
+  form_action: ""
+  email_field: "email"
+  button: "Subscribe"
+
+# ---- Build settings (you shouldn't need to touch these) -----
+permalink: /blog/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: blog/feed.xml
+
+collections:
+  games:
+    output: true
+    permalink: /games/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-default.png
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: games
+    values:
+      layout: game
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock

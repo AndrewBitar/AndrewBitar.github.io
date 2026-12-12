@@ -1,0 +1,67 @@
+---
+layout: default
+body_class: home
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="lede">{{ site.home_intro }}</p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="{{ '/games/' | relative_url }}">Our games</a>
+      <a class="btn btn-outline" href="{{ '/blog/' | relative_url }}">Read the devlog</a>
+    </div>
+  </div>
+</section>
+
+{%- assign featured = site.games | where: "featured", true | sort: "order" -%}
+{% for g in featured %}
+<section class="feature" style="--hero: url('{{ g.hero_image }}'); --accent: {{ g.accent | default: '#F2715F' }};" aria-labelledby="feature-{{ g.game_id }}">
+  <div class="wrap feature-inner">
+    <div class="feature-copy">
+      <p class="eyebrow">Featured game · {{ g.status }}</p>
+      <h2 id="feature-{{ g.game_id }}">{{ g.title }}</h2>
+      <p class="lede">{{ g.pitch | default: g.tagline }}</p>
+      {% include store-buttons.html game=g %}
+      <p class="feature-more"><a href="{{ g.url | relative_url }}">More about {{ g.title }} &rarr;</a></p>
+    </div>
+    <div class="feature-media">
+      {% if g.trailer_youtube and g.trailer_youtube != "" %}
+        {% include youtube.html url=g.trailer_youtube title=g.title %}
+      {% else %}
+        <a class="capsule-link" href="{{ g.url | relative_url }}">
+          <img src="{{ g.header_image }}" alt="{{ g.title }} key art" width="920" height="430">
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  {% if g.screenshots %}
+  <div class="wrap feature-shots">
+    {% include screenshots.html shots=g.screenshots alt=g.title limit=4 %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if site.games.size > 1 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Games</h2><a href="{{ '/games/' | relative_url }}">All games &rarr;</a></div>
+    <div class="card-grid">
+      {%- assign all_games = site.games | sort: "order" -%}
+      {% for g in all_games %}{% include game-card.html game=g %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Latest from the devlog</h2><a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></div>
+    <div class="card-grid">
+      {% for post in site.posts limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
