@@ -6,20 +6,18 @@ intro: "Facts, descriptions and assets for coverage of Bitar Production and our 
 description: "Press kit for Bitar Production and Machine of the Damned."
 ---
 
-<!-- Replace the bracketed parts with your own details. -->
-
 ## Studio fact sheet
 
 | | |
 |---|---|
 | **Studio** | Bitar Production |
-| **Based in** | [City, Country] |
-| **Founded** | [Year] |
+| **Based in** | Texas, USA |
+| **Founded** | 2024 |
 | **Website** | [bitarproduction.com](https://bitarproduction.com) |
-| **Press contact** | [Contact form](/contact/) |
-| **Social** | [YouTube](https://www.youtube.com/@BitarProduction) |
+| **Press contact** | [Send a message](#press-contact) |
+| **Social** | [Steam](https://store.steampowered.com/app/3593850/Machine_Of_The_Damned/), [YouTube](https://www.youtube.com/@BitarProduction), [Instagram](https://www.instagram.com/bitar_production/) |
 
-Bitar Production is an independent game studio. [One or two sentences about the studio's focus.]
+Bitar Production is an independent game studio.
 
 {% assign press_games = site.games | sort: "order" %}
 {% for g in press_games %}
@@ -48,3 +46,7 @@ Bitar Production is an independent game studio. [One or two sentences about the 
 
 <!-- This is a common policy for indie games. Edit it to match what you're comfortable with. -->
 Screenshots, key art and footage may be used for coverage, reviews, previews and videos about our games. Monetizing videos of our games on YouTube, Twitch and similar platforms is welcome.
+
+## Press contact {#press-contact}
+
+{% include message-form.html subject="Press message from bitarproduction.com" %}

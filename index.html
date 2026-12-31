@@ -9,7 +9,7 @@ body_class: home
     <p class="lede">{{ site.home_intro }}</p>
     <div class="btn-row">
       <a class="btn btn-dark" href="{{ '/games/' | relative_url }}">Our games</a>
-      <a class="btn btn-outline" href="{{ '/blog/' | relative_url }}">Read the devlog</a>
+      <a class="btn btn-outline" href="https://www.youtube.com/@BitarProduction" target="_blank" rel="noopener">Watch on YouTube</a>
     </div>
   </div>
 </section>
@@ -50,17 +50,6 @@ body_class: home
     <div class="card-grid">
       {%- assign all_games = site.games | sort: "order" -%}
       {% for g in all_games %}{% include game-card.html game=g %}{% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% if site.posts.size > 0 %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2 class="section-title">Latest from the devlog</h2><a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a></div>
-    <div class="card-grid">
-      {% for post in site.posts limit: 3 %}{% include post-card.html post=post %}{% endfor %}
     </div>
   </div>
 </section>

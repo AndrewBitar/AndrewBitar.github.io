@@ -1,10 +1,10 @@
 ---
 # ---- Basics -------------------------------------------------
 title: Machine of the Damned
-game_id: machine-of-the-damned        # posts link to this game with  game: machine-of-the-damned
+game_id: machine-of-the-damned
 tagline: "A retro horde FPS. Survive the waves, take the guns, and push into the place the horde was born."
 description: "A retro horde FPS from Bitar Production. Survive the waves, take the guns, and push into the place the horde was born. Free demo on Steam."
-pitch: "Something has crawled up from beneath the earth, and it's taking over every host and machine it touches. Fight off ever-stronger waves of the horde, build your arsenal and perks, and push into the place it was born to stop it for good."
+pitch: "Something has crawled up from beneath the earth, and it's taking over every host and machine it touches. Fight off the waves of the horde and push into the place it was born to stop it for good...who knows if you can even survive..."
 status: "Coming soon · Free demo available"
 release: "TBA"
 platforms: [Windows]

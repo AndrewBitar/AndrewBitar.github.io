@@ -360,6 +360,19 @@ p { margin: 0 0 1em; }
 .form-embed { background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-hard); margin-bottom: 1.5rem; }
 .form-embed iframe { display: block; width: 100%; height: 1100px; border: 0; }
 
+/* ---- Message box ------------------------------------------- */
+.message-form { display: grid; gap: 0.4rem; background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-hard); padding: 1.5rem; margin: 1.5rem 0; }
+.message-form label { font-weight: 700; }
+.message-form input, .message-form textarea {
+  width: 100%; padding: 0.7rem 0.9rem; margin-bottom: 0.8rem; font: inherit; color: var(--text);
+  border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface);
+}
+.message-form textarea { resize: vertical; }
+.message-form .message-trap { display: none; }
+.message-form .btn { justify-self: start; }
+.message-form .btn:disabled { opacity: 0.6; cursor: default; }
+.message-status:not(:empty) { margin-top: 0.8rem; font-weight: 600; }
+
 /* ---- Newsletter ---------------------------------------------- */
 .band-accent { background: var(--peach); border-top: 2px solid var(--ink); }
 .newsletter { padding: 2.75rem 0; }

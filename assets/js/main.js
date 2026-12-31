@@ -10,6 +10,27 @@
     });
   }
 
+  // Message box: send without leaving the page
+  var form = document.querySelector("[data-message-form]");
+  if (form && window.fetch) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var button = form.querySelector("button");
+      var status = form.querySelector(".message-status");
+      button.disabled = true;
+      status.textContent = "Sending...";
+      fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.success) throw new Error("not sent");
+          form.reset();
+          status.textContent = "Thanks! Your message was sent.";
+        })
+        .catch(function () { status.textContent = "Sorry, that did not send. Please try again in a minute."; })
+        .then(function () { button.disabled = false; });
+    });
+  }
+
   // Screenshot lightbox (links marked with data-lightbox)
   var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
   if (!links.length || typeof HTMLDialogElement !== 'function') return;

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Message box. Sends to the inbox tied to message_form_key in _config.yml.
+  {% include message-form.html subject="Subject line of the email you get" %}
+{%- endcomment -%}
+{%- if site.message_form_key and site.message_form_key != "" -%}
+<form class="message-form" action="https://api.web3forms.com/submit" method="post" data-message-form>
+<input type="hidden" name="access_key" value="{{ site.message_form_key }}">
+<input type="hidden" name="subject" value="{{ include.subject | default: 'New message' | escape }}">
+<input type="checkbox" name="botcheck" class="message-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="message-name">Name</label>
+<input id="message-name" type="text" name="name" autocomplete="name" required>
+<label for="message-email">Your email, so we can reply</label>
+<input id="message-email" type="email" name="email" autocomplete="email" required>
+<label for="message-text">Message</label>
+<textarea id="message-text" name="message" rows="7" required></textarea>
+<button class="btn btn-primary" type="submit">Send message</button>
+<div class="message-status" role="status"></div>
+</form>
+{%- else -%}
+<div class="btn-row"><a class="btn btn-primary" href="{{ site.contact_form }}" target="_blank" rel="noopener">Send a message</a></div>
+{%- endif -%}
